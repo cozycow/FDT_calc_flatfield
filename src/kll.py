@@ -15,6 +15,10 @@ def kll(datas, shifts, weights,
     for iter in range(niter):
         D = step(forward(datas, shifts, weights, F, **kwargs), slope=slope)
         F = step(backward(datas, shifts, weights, D, **kwargs), slope=slope, guess=F, sigma=sigma).clip(vmin, vmax)
+
+        if iter % 10 == 0:
+            print(f'iter {iter}')
+
     return F
 
 
