@@ -167,10 +167,10 @@ def generate_filename(file, prefix=None, extension='.fits', folder=''):
 
     temp = file.split('/')[-1].split('.')[0].split('_')
     if prefix is None:
-        prefix = temp[2].split('-')[-1]
+        prefix = temp[-4].split('-')[-1]
 
-    return path.join(folder, '_'.join(['-'.join(temp[2].split('-')[:-1]) + '-' + prefix, temp[3],
-                     'V' + datetime.today().strftime('%Y%m%d%H%M') + temp[4][-1],  temp[-1]]) + extension)
+    return path.join(folder, '_'.join(['-'.join(temp[-4].split('-')[:-1]) + '-' + prefix, temp[-3],
+                     'V' + datetime.today().strftime('%Y%m%d%H%M') + temp[-2][-1],  temp[-1]]) + extension)
 
 
 def crop(image, header=None, x1=None, x2=None, y1=None, y2=None, **kwargs):
